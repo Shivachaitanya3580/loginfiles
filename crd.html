@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fetch API using Async/Await</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            width: 250px;
+            margin: 10px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        #cart{
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Products Loaded Using Async & Await</h1>
+
+    <div id="productList" class="container"></div>
+
+    <script>
+        // 🔹 Async function to fetch data
+        async function loadProducts() {
+            try {
+                // 1. Fetch data from API
+                const response = await fetch("https://fakestoreapi.com/products");
+
+                // 2. Convert to JSON
+                const products = await response.json();
+
+                // 3. Get container
+                const container = document.getElementById("productList");
+
+                // 4. Loop and display each product
+                products.forEach((p) => {
+                    const div = document.createElement("div");
+                    div.className = "card";
+
+                    div.innerHTML = `
+                        <img src="${p.image}" alt="${p.title}" />
+                        <h3>${p.title}</h3>
+                        <p><strong>Price:</strong> $${p.price}</p>
+                        <p>${p.description.substring(0, 80)}...</p>
+                        <button id="cart">add tocart</button>
+                    `;
+
+                    container.appendChild(div);
+                });
+
+            } catch (error) {
+                console.log("Error fetching data:", error);
+            }
+        }
+
+        // Call the function
+        loadProducts();
+    </script>
+
+</body>
+</html>
